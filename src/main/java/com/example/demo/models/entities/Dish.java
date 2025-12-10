@@ -9,7 +9,7 @@ import java.util.List;
 @Table(name = "dishes")
 public class Dish extends BaseEntity {
 
-    @Column(name = "name")
+    @Column(name = "name", unique = true)
     private String name;
 
     @Column(name = "description")
@@ -18,49 +18,36 @@ public class Dish extends BaseEntity {
     @Column(name = "price")
     private Double price;
 
-    @Column(name = "image")
-    private String image;
-
     @Column(name = "rating")
     private Double rating;
 
     @Column(name = "reviews_count")
-    private Integer reviewsCount;
+    private Integer reviewsCount; // количество отзывов
 
     @Column(name = "calories")
     private Integer calories;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "category_id")
     private Category category;
 
     @OneToMany(mappedBy = "dish", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderDish> orderDishes = new ArrayList<>();
 
-    @OneToMany(mappedBy = "dish", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Review> reviews = new ArrayList<>();
-
-    @ManyToMany
-    @JoinTable(
-            name = "dishIngredients",
-            joinColumns = @JoinColumn(name = "dish_id"),
-            inverseJoinColumns = @JoinColumn(name = "ingredient_id")
-    )
-    private List<Ingredient> ingredients = new ArrayList<>();
-
-    public Dish(String name, String description, Double price, String image, Double rating, Integer reviewsCount, Integer calories, Category category,
-                List<OrderDish> orderDishes, List<Review> reviews, List<Ingredient> ingredients) {
+    public Dish(String name, String description, Double price, Double rating, Integer reviewsCount, Integer calories, Category category,
+                List<OrderDish> orderDishes) {
         this.name = name;
         this.description = description;
         this.price = price;
-        this.image = image;
         this.rating = rating;
         this.reviewsCount = reviewsCount;
         this.calories = calories;
         this.category = category;
         this.orderDishes = orderDishes;
-        this.reviews = reviews;
-        this.ingredients = ingredients;
+    }
+
+    public Dish() {
+
     }
 
     public String getName() {
@@ -85,14 +72,6 @@ public class Dish extends BaseEntity {
 
     public void setPrice(Double price) {
         this.price = price;
-    }
-
-    public String getImage() {
-        return image;
-    }
-
-    public void setImage(String image) {
-        this.image = image;
     }
 
     public Double getRating() {
@@ -133,21 +112,5 @@ public class Dish extends BaseEntity {
 
     public void setOrderDishes(List<OrderDish> orderDishes) {
         this.orderDishes = orderDishes;
-    }
-
-    public List<Review> getReviews() {
-        return reviews;
-    }
-
-    public void setReviews(List<Review> reviews) {
-        this.reviews = reviews;
-    }
-
-    public List<Ingredient> getIngredients() {
-        return ingredients;
-    }
-
-    public void setIngredients(List<Ingredient> ingredients) {
-        this.ingredients = ingredients;
     }
 }

@@ -2,6 +2,7 @@ package com.example.demo.models.entities;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,29 +19,29 @@ public class Order extends BaseEntity {
     private String status;
 
     @Column(name = "amount")
-    private Double amount;
-
-    @Column(name = "address")
-    private String address;
+    private BigDecimal amount;
 
     @Column(name = "delivery_time")
-    private LocalDateTime deliveryTime;
+    private int deliveryTime;
 
-    @Column(name = "comment")
-    private String comment;
+
+    @Column(name = "date")
+    private LocalDateTime date;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderDish> orderDishes = new ArrayList<>();
 
-    public Order(User user, String status, Double amount, String address, LocalDateTime deliveryTime,
-                 String comment, List<OrderDish> orderDishes) {
+    public Order(User user, String status, BigDecimal amount, int deliveryTime, LocalDateTime date, List<OrderDish> orderDishes) {
         this.user = user;
         this.status = status;
         this.amount = amount;
-        this.address = address;
         this.deliveryTime = deliveryTime;
-        this.comment = comment;
+        this.date = date;
         this.orderDishes = orderDishes;
+    }
+
+    public Order() {
+
     }
 
     public User getUser() {
@@ -59,37 +60,21 @@ public class Order extends BaseEntity {
         this.status = status;
     }
 
-    public Double getAmount() {
-        return amount;
-    }
+    public BigDecimal getAmount() { return amount; }
 
-    public void setAmount(Double amount) {
-        this.amount = amount;
-    }
+    public void setAmount(BigDecimal amount) { this.amount = amount; }
 
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public LocalDateTime getDeliveryTime() {
+    public int getDeliveryTime() {
         return deliveryTime;
     }
 
-    public void setDeliveryTime(LocalDateTime deliveryTime) {
+    public void setDeliveryTime(int deliveryTime) {
         this.deliveryTime = deliveryTime;
     }
 
-    public String getComment() {
-        return comment;
-    }
+    public LocalDateTime getDate() { return date; }
 
-    public void setComment(String comment) {
-        this.comment = comment;
-    }
+    public void setDate(LocalDateTime date) { this.date = date; }
 
     public List<OrderDish> getOrderDishes() {
         return orderDishes;

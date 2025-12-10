@@ -2,9 +2,10 @@ package com.example.demo.dto;
 
 import java.util.List;
 
-public class ShowCartInfoDto {
+public class CartDto {
     private String email;
     private List<CartItemDto> items;
+    private Double totalPrice;
 
     public String getEmail() {
         return email;
@@ -20,5 +21,13 @@ public class ShowCartInfoDto {
 
     public void setItems(List<CartItemDto> items) {
         this.items = items;
+    }
+
+    public Double getTotalPrice() {
+        if (items == null) {
+            return 0.0;
+        } else {
+            return items.stream().mapToDouble(item -> item.getPrice() * item.getQuantity()).sum();
+        }
     }
 }

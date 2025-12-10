@@ -2,6 +2,8 @@ package com.example.demo.models.entities;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "orderDishes")
 public class OrderDish extends BaseEntity{
@@ -18,13 +20,17 @@ public class OrderDish extends BaseEntity{
     private Integer totalPositions;
 
     @Column(name = "price_at_moment")
-    private Double priceAtMoment;
+    private BigDecimal priceAtMoment;
 
-    public OrderDish(Order order, Dish dish, Integer totalPositions, Double priceAtMoment) {
+    public OrderDish(Order order, Dish dish, Integer totalPositions, BigDecimal priceAtMoment) {
         this.order = order;
         this.dish = dish;
         this.totalPositions = totalPositions;
         this.priceAtMoment = priceAtMoment;
+    }
+
+    public OrderDish() {
+
     }
 
     public Order getOrder() {
@@ -51,11 +57,11 @@ public class OrderDish extends BaseEntity{
         this.totalPositions = totalPositions;
     }
 
-    public Double getPriceAtMoment() {
+    public BigDecimal getPriceAtMoment() {
         return priceAtMoment;
     }
 
-    public void setPriceAtMoment(Double priceAtMoment) {
+    public void setPriceAtMoment(BigDecimal priceAtMoment) {
         this.priceAtMoment = priceAtMoment;
     }
 }

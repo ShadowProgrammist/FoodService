@@ -1,9 +1,10 @@
 package com.example.demo.models.entities;
 
-import com.example.demo.models.entities.Role;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -21,26 +22,28 @@ public class User extends BaseEntity {
     @Column(name = "wallet", precision = 11, scale = 2)
     private BigDecimal wallet;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "role_id", nullable = false)
-    private Role role;
+    @Column(name = "password", nullable = false)
+    private String password;
 
-    protected User() {}
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "user_roles",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private List<Role> roles = new ArrayList<>();
 
-    public User(String username, String email, String phone, BigDecimal wallet, Role role) {
-        this.username = username;
-        this.email = email;
-        this.phone = phone;
-        this.wallet = wallet;
-        this.role = role;
+    public User() {
+
     }
 
-    public User(String username, String email, String phone, Role role) {
+    public User(String username, String email, String phone, BigDecimal wallet, String password, List<Role> roles) {
         this.username = username;
         this.email = email;
         this.phone = phone;
         this.wallet = wallet;
-        this.role = role;
+        this.password = password;
+        this.roles = roles;
     }
 
     public String getUsername() {
@@ -75,11 +78,23 @@ public class User extends BaseEntity {
         this.wallet = wallet;
     }
 
-    public Role getRole() {
-        return role;
+    public String getPassword() { return password; }
+
+    public void setPassword(String password) { this.password = password; }
+
+    public List<Role> getRoles() {
+        return roles;
     }
 
-    public void setRole(Role role) {
-        this.role = role;
+    public void setRoles(List<Role> roles) {
+        this.roles = roles;
+    }
+
+    public void addRole(Role role) {
+        this.roles.add(role);
+    }
+
+    public void addBalance(BigDecimal amount) {
+        this.wallet = this.wallet.add(amount);
     }
 }

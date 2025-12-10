@@ -1,14 +1,16 @@
 package com.example.demo.dto;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
-public class ShowDetailedUserInfoDto {
+public class ShowDetailedInfoUserDto {
     private String username;
-
-    private String role;
+    private List<RoleDto> roles = new ArrayList<>();
     private String email;
     private String phone;
     private BigDecimal wallet;
+
 
     public String getUsername() {
         return username;
@@ -18,12 +20,12 @@ public class ShowDetailedUserInfoDto {
         this.username = username;
     }
 
-    public String getRole() {
-        return role;
+    public List<RoleDto> getRoles() {
+        return roles;
     }
 
-    public void setRole(String role) {
-        this.role = role;
+    public void setRoles(List<RoleDto> roles) {
+        this.roles = roles;
     }
 
     public String getEmail() {
@@ -48,5 +50,12 @@ public class ShowDetailedUserInfoDto {
 
     public void setWallet(BigDecimal wallet) {
         this.wallet = wallet;
+    }
+
+    public String getLastRole() {
+        if (roles == null || roles.isEmpty()) {
+            return "-";
+        }
+        return roles.get(roles.size() - 1).getRole();
     }
 }

@@ -1,34 +1,43 @@
 package com.example.demo.dto;
 
-public class ShowUserInfoDto {
-    public class ShowDetailedUserDto {
+import java.util.ArrayList;
+import java.util.List;
 
-        private String username;
-        private String fullName;
-        private String role;
+public class ShowInfoUserDto {
 
-        public String getUsername() {
+    private String username;
+    private String email;
+    private List<RoleDto> roles = new ArrayList<>();
+
+
+    public String getUsername() {
             return username;
         }
 
-        public void setUsername(String username) {
+    public void setUsername(String username) {
             this.username = username;
         }
 
-        public String getFullName() {
-            return fullName;
-        }
+    public String getEmail() {
+        return email;
+    }
 
-        public void setFullName(String fullName) {
-            this.fullName = fullName;
-        }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-        public String getRole() {
-            return role;
-        }
+    public List<RoleDto> getRoles() {
+        return roles;
+    }
 
-        public void setRole(String role) {
-            this.role = role;
+    public void setRoles(List<RoleDto> roles) {
+        this.roles = roles;
+    }
+
+    public String getLastRole() {
+        if (roles == null || roles.isEmpty()) {
+            return "-";
         }
+        return roles.get(roles.size() - 1).getRole();
     }
 }
